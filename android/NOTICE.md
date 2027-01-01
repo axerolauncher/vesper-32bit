@@ -55,6 +55,11 @@ that owns it), or by Vesper on their computer. The Java engine downloads each ve
 from Mojang on the phone. Fabric and Quilt come from their own servers, and mods, resource packs and shaders
 from Modrinth and CurseForge, each under its author's license, when the player installs them.
 
-## Vesper assets
+## Axero Rust changes
 
-The app icon is Vesper's own moon-and-star logo, from the Vesper launcher repository.
+Axero Rust is a modified version of Vesper for Android (GPL-3.0) with 32-bit (armeabi-v7a)
+support, renamed because the Vesper name and logo belong to Vesper-CO and are not covered by the
+GPL. The app icon and in-app logo in this fork are original Axero Rust artwork, not Vesper's
+moon-and-star logo. Internal package and library names (xyz.playvesper.android,
+libvesper_horizon.so) are kept unchanged for technical compatibility; they are not branding.
+Upstream attribution above is kept in full.

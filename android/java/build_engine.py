@@ -49,6 +49,7 @@ LWJGL = ['3.3.3', '3.4.1']
 # Minecraft's 5.17 and 5.19.1-mojang both accept). Pinned by hash.
 JNA_TAG = '5.19.1'
 JNA = {
+    'armeabi-v7a': ('android-arm.jar', 'c929ee383c9c1d328e7e0d83ffb63eb8af7aabbaeea625dc835201f819397ab1'),
     'arm64-v8a': ('android-aarch64.jar', 'be093cb7796df563235ac17d77e6dd4e6d24b5e17b614be3675780a11d6aa8a1'),
     'x86_64': ('android-x86-64.jar', 'ea2a8ec1cad60d12d7be6983711c7357421caeced4b44bd066bb6a1cfe42d69a'),
 }

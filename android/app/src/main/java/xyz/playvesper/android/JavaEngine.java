@@ -149,6 +149,7 @@ final class JavaEngine {
     static String abi(Context c) {
         String dir = new File(c.getApplicationInfo().nativeLibraryDir).getName();
         if (dir.equals("arm64")) return "arm64-v8a";
+        if (dir.equals("arm")) return "armeabi-v7a";
         return dir;
     }
 

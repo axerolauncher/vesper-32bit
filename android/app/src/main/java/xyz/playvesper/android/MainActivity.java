@@ -29,6 +29,23 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Axero Rust: keep a crash log the player can send back (the game's own log is
+        // Horizon/logs/vesper-horizon.log, shown by Show log in the launcher page).
+        Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
+            try {
+                java.io.File dir = getExternalFilesDir(null);
+                if (dir != null) {
+                    java.io.File log = new java.io.File(dir, "AxeroRustCrash.txt");
+                    try (java.io.FileWriter w = new java.io.FileWriter(log, true)) {
+                        w.write(new java.util.Date() + " " + thread.getName() + "\n"
+                                + android.util.Log.getStackTraceString(error) + "\n");
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            if (previous != null) previous.uncaughtException(thread, error);
+        });
         launcher = new Launcher(this);
         // Debug builds: the page can be inspected (chrome://inspect), for emulator tests.
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true);

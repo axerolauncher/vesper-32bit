@@ -23,7 +23,7 @@
     <uses-feature android:name="android.hardware.touchscreen.multitouch" android:required="false" />
 
     <application
-        android:label="Vesper"
+        android:label="Axero Rust"
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/Vesper"
         android:allowBackup="false"

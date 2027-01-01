@@ -4,6 +4,7 @@ import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Process;
 
 import org.json.JSONArray;
@@ -386,7 +387,10 @@ final class Game {
 
     /** auto (Vulkan, then OpenGL ES if Vulkan fails), vulkan or opengl. */
     static String graphics(Context c) {
-        return prefs(c).getString("graphics", "auto");
+        // 32-bit phones (Axero Rust's target, e.g. PowerVR GE8320) start on OpenGL ES;
+        // Vulkan there is the likelier crash, and the player can still switch in settings.
+        String fallback = Build.SUPPORTED_64_BIT_ABIS.length == 0 ? "opengl" : "auto";
+        return prefs(c).getString("graphics", fallback);
     }
 
     static String setGraphics(Context c, String api) {

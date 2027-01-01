@@ -21,6 +21,8 @@ import tarfile
 import urllib.request
 
 JRE = {
+    'armeabi-v7a': ('https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre25/jre25-android-arm.tar.xz',
+                    '9ae13aee9cba7b2d2d8f40965061667e876d7380d866f37a992db3eff296ffb5'),
     'arm64-v8a': ('https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre25/jre25-android-arm64.tar.xz',
                   'd3eb7afe2240c26728a1bb440502c5f18ac3883e932d202dd7f0c9bcbbce4c37'),
     'x86_64': ('https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre25/jre25-android-x86_64.tar.xz',

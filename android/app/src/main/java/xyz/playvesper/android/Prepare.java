@@ -132,7 +132,7 @@ final class Prepare {
     /** The ABI whose horizon-prepare this APK carries for this phone, or null (none: Set up on this phone is off). */
     static String abi(Context c) {
         try {
-            for (String abi : Build.SUPPORTED_64_BIT_ABIS) {
+            for (String abi : Build.SUPPORTED_ABIS) {
                 String[] files = c.getAssets().list("prepare/" + abi);
                 if (files != null && Arrays.asList(files).contains("tools.tar.xz")) return abi;
             }

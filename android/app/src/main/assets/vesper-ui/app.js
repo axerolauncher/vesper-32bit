@@ -1,4 +1,4 @@
-// Vesper mobile UI. In the iOS app, bridge.js provides invoke/listen (native code + ported
+// Axero Rust mobile UI. In the iOS app, bridge.js provides invoke/listen (native code + ported
 // CurseForge/Modrinth logic); in a plain browser it runs on small mock data so the layout can be checked.
 // Java mode is a placeholder until Java Edition runs here through Horizon (Minecraft rewritten in Rust).
 'use strict';
@@ -416,7 +416,7 @@ function packSheet(x) {
       <button class="btn primary" data-a="share" ${x.ext === 'unknown' ? 'disabled' : ''}>${ICON.share}Open in Minecraft</button>
       <button class="btn" data-a="openin" ${x.ext === 'unknown' ? 'disabled' : ''}>Open in… (Minecraft only)</button>
       <button class="btn" data-a="reveal">Show in Files</button>
-      <button class="btn danger" data-a="del">Delete from Vesper</button>
+      <button class="btn danger" data-a="del">Delete from Axero Rust</button>
     </div>`);
   $('#sheet-body').onclick = async (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
@@ -474,7 +474,7 @@ function importSheet(focusLink = false) {
       <button class="btn primary" id="imp-go">${ICON.get}Download</button>
       <button class="btn" id="imp-file">Choose file…</button>
     </div>
-    <p class="muted small">Vesper checks the pack and fixes .zip files so Minecraft accepts them.</p>`);
+    <p class="muted small">Axero Rust checks the pack and fixes .zip files so Minecraft accepts them.</p>`);
   $('#imp-go').onclick = async () => {
     const url = $('#imp-url').value.trim();
     if (!url) { FX.shake($('#imp-url')); return $('#imp-url').focus(); }
@@ -533,7 +533,7 @@ function accountHTML() {
   if (login) {
     return `<div class="card acc-card">
       <h3>Sign in with Microsoft</h3>
-      <p class="muted small">On Microsoft's page, paste this code (it's already copied) and sign in with the account that owns Minecraft: Java Edition. Then come back to Vesper: it notices by itself.</p>
+      <p class="muted small">On Microsoft's page, paste this code (it's already copied) and sign in with the account that owns Minecraft: Java Edition. Then come back to Axero Rust: it notices by itself.</p>
       <div class="code-box fx-glow" style="font:700 28px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-align:center;padding:10px 0">${esc(login.user_code)}</div>
       <div class="row gap wrap">
         <button class="btn primary grow" data-acc="open">Open Microsoft</button>
@@ -600,7 +600,7 @@ function javaHTML(j) {
       <p class="small"><b id="hz-prep-label">${esc(p.label || 'Getting ready')}</b></p>
       <div class="bar"><i id="hz-prep-bar" style="width:${Math.round((p.fraction || 0) * 100)}%"></i></div>
       <p class="muted small" id="hz-prep-detail">${esc(p.detail || '')}</p>
-      <p class="muted small">You can leave Vesper: it keeps going, with its progress in a notification.</p>
+      <p class="muted small">You can leave Axero Rust: it keeps going, with its progress in a notification.</p>
       <button class="btn sm" data-hz="prep-cancel">Cancel</button>
     </div>`;
   }
@@ -615,8 +615,8 @@ function javaHTML(j) {
     return `${accountHTML()}<div class="card soon">
       <h3>Java Edition</h3>
       <p class="muted small">${j.gameInstalled
-        ? `${LOADER_NAME[loader]} runs mods from the mod library. Vesper gets it from ${loader === 'quilt' ? 'Quilt' : 'Fabric'}'s own servers (a few MB).`
-        : 'Pick a version, then download it. Vesper gets the game from Mojang (a few hundred MB for each version) and keeps it for next time.'}</p>
+        ? `${LOADER_NAME[loader]} runs mods from the mod library. Axero Rust gets it from ${loader === 'quilt' ? 'Quilt' : 'Fabric'}'s own servers (a few MB).`
+        : 'Pick a version, then download it. Axero Rust gets the game from Mojang (a few hundred MB for each version) and keeps it for next time.'}</p>
       ${ver}
       ${loaders}
       ${p.error && p.kind === 'java' && p.error !== 'Cancelled.' ? `<p class="small err">${esc(p.error)}</p>` : ''}
@@ -656,7 +656,7 @@ async function versionSheet() {
       <div class="chips" id="jv-show">${[['release', 'Releases'], ['snapshot', 'Snapshots'], ['installed', 'Downloaded']].map(([k, n]) => `<button class="chip ${k === show ? 'on' : ''}" data-show="${k}">${n}</button>`).join('')}</div>
       <p class="muted small">${show === 'installed'
         ? 'Deleting a version frees the files no other downloaded version uses. Worlds and options belong to the profile and stay.'
-        : 'Every version Vesper for Android can run: from 1.18 to the newest. Downloaded ones start straight away.'}</p>
+        : 'Every version Axero Rust for Android can run: from 1.18 to the newest. Downloaded ones start straight away.'}</p>
       <div class="list jv-list">${rows.map((x) => show !== 'installed' ? row(x)
         : `<div class="jv-row">${row(x)}<button class="btn sm danger" data-del="${esc(x.id)}">${deleting === x.id ? 'Delete for good?' : 'Delete'}</button></div>`).join('')
         || `<p class="muted small">${show === 'installed' ? 'Nothing downloaded yet.' : 'None.'}</p>`}</div>`);
@@ -693,7 +693,7 @@ function rustHTML() {
   if (!horizon || !horizon.available) {
     return `<div class="card soon">
       <h3>Java Edition</h3>
-      <p class="muted">This build of Vesper doesn't include <b>Horizon</b>, Minecraft: Java Edition rewritten in Rust. It runs as normal app code, without JIT, StikDebug or a VPN app.</p>
+      <p class="muted">This build of Axero Rust doesn't include <b>Horizon</b>, Minecraft: Java Edition rewritten in Rust. It runs as normal app code, without JIT, StikDebug or a VPN app.</p>
       <div class="row gap wrap">
         <button class="btn sm primary" data-soon="bedrock">Switch to Bedrock</button>
         <button class="btn sm" data-soon="horizon">Horizon on GitHub${FX.icons.arrow}</button>
@@ -708,23 +708,23 @@ function rustHTML() {
       <p class="small"><b id="hz-prep-label">${esc(p.label || 'Getting ready')}</b></p>
       <div class="bar"><i id="hz-prep-bar" style="width:${Math.round((p.fraction || 0) * 100)}%"></i></div>
       <p class="muted small" id="hz-prep-detail">${esc(p.detail || '')}</p>
-      <p class="muted small">You can leave Vesper: it keeps going, with its progress in a notification.</p>
+      <p class="muted small">You can leave Axero Rust: it keeps going, with its progress in a notification.</p>
       <button class="btn sm" data-hz="prep-cancel">Cancel</button>
     </div>`;
     }
     const here = horizon.canPrepare ? `
       <h4>On this phone</h4>
-      <p class="muted small">Vesper downloads Minecraft: Java Edition from Mojang for your account (about 600 MB) and prepares it here. The first time takes a while, and needs about 2 GB free. Vesper can stay in the background.</p>
+      <p class="muted small">Axero Rust downloads Minecraft: Java Edition from Mojang for your account (about 600 MB) and prepares it here. The first time takes a while, and needs about 2 GB free. Axero Rust can stay in the background.</p>
       ${p.error && p.error !== 'Cancelled.' ? `<p class="small err">${esc(p.error)}</p>` : ''}
       <button class="btn sm primary fx-glow" data-hz="prepare"${account.signedIn || horizon.prepareOpen ? '' : ' disabled'}>Set up on this phone</button>
       ${account.signedIn ? '' : '<p class="muted small">Sign in with Microsoft above first: only the account that owns the game can download it.</p>'}
       <h4>Or from a computer (faster)</h4>` : '';
     return `${accountHTML()}<div class="card soon">
       <h3>${horizon.old ? `Update to Minecraft ${esc(horizon.game)}` : 'Set up Java Edition'}</h3>
-      ${horizon.old ? `<p class="small">Vesper now plays Minecraft ${esc(horizon.game)}, and your game files are for ${esc(horizon.old)}. Set up once more to play. Your worlds and settings are kept. Some mods may need an update first.</p>` : ''}
-      <p class="muted">Java Edition runs on <b>Horizon</b>, Minecraft: Java Edition in Rust, with no JIT. It needs the game's resources, made once from your own copy of Minecraft: Java Edition${horizon.canPrepare ? ', on this phone or by Vesper on a computer' : ' by Vesper on a computer'}.</p>${here}
+      ${horizon.old ? `<p class="small">Axero Rust now plays Minecraft ${esc(horizon.game)}, and your game files are for ${esc(horizon.old)}. Set up once more to play. Your worlds and settings are kept. Some mods may need an update first.</p>` : ''}
+      <p class="muted">Java Edition runs on <b>Horizon</b>, Minecraft: Java Edition in Rust, with no JIT. It needs the game's resources, made once from your own copy of Minecraft: Java Edition${horizon.canPrepare ? ', on this phone or by Axero Rust on a computer' : ' by Axero Rust on a computer'}.</p>${here}
       <ol class="steps">
-        <li><b>Prepare on your computer</b><span>Open Vesper, pick the Rust edition and press Play once.</span></li>
+        <li><b>Prepare on your computer</b><span>Open Axero Rust, pick the Rust edition and press Play once.</span></li>
         <li><b>Send from your computer</b><span>There, open Settings › Phone › Send to phone.</span></li>
         <li><b>Get it here</b><span>Tap Get from computer, pick it and enter the code it shows. Keep both on the same Wi-Fi.</span></li>
       </ol>
@@ -740,11 +740,11 @@ function rustHTML() {
   return `${acc}<div class="card soon">
     <h3>Java Edition</h3>
     <p class="muted small">${horizon.ended
-      ? `${horizon.code ? `The game stopped (code ${esc(String(horizon.code))}). Tap <b>Show log</b> to see why.` : 'The game has closed.'} To play again, Vesper needs a fresh start: tap <b>Close Vesper</b>, then open it from your Home Screen. Your profile, mods and settings are kept.`
+      ? `${horizon.code ? `The game stopped (code ${esc(String(horizon.code))}). Tap <b>Show log</b> to see why.` : 'The game has closed.'} To play again, Axero Rust needs a fresh start: tap <b>Close Axero Rust</b>, then open it from your Home Screen. Your profile, mods and settings are kept.`
       : horizon.paused ? 'The game is waiting on its title screen. Tap <b>Play</b> to go back to it.'
       : `Java Edition ${horizon.running ? 'is running. Tap Back to the game to play on; it keeps running while you\'re here.' : 'is ready. Saves, options and logs are in Android/data/xyz.playvesper.android/files/Horizon, which a computer sees over USB.'}`}</p>
     ${profiles ? `<button class="btn sm wide hz-prof" data-hz="profiles"${busy ? ' disabled' : ''}><span>Profile</span><b>${esc(profileName())}</b></button>` : ''}
-    ${horizon.ended ? '<button class="btn primary wide" data-hz="exit">Close Vesper</button>'
+    ${horizon.ended ? '<button class="btn primary wide" data-hz="exit">Close Axero Rust</button>'
       : `<button class="btn primary wide hz-play fx-glow" data-hz="play">${horizon.running ? 'Back to the game' : account.signedIn ? 'Play' : 'Play offline'}</button>`}
     <div class="row gap wrap">
       ${account.signedIn ? `<button class="btn sm" data-hz="offline"${busy || horizon.ended ? ' disabled' : ''}>Play offline</button>` : ''}
@@ -887,7 +887,7 @@ async function profilesSheet() {
 }
 
 // ---------- Horizon's mod library (Java mode) ----------
-const HZ_GROUPS = [['vesper', 'Vesper'], ['mods', 'Mods'], ['packs', 'Packs'], ['native', 'Native']];
+const HZ_GROUPS = [['vesper', 'Axero Rust'], ['mods', 'Mods'], ['packs', 'Packs'], ['native', 'Native']];
 const HZ_SORTS = [['relevance', 'Popular'], ['downloads', 'Most downloaded'], ['stars', 'Most stars'], ['updated', 'Recently updated'], ['name', 'Name']];
 const HZ_KIND = { mod: 'Mod', 'native-mod': 'Native mod', resourcepack: 'Resource pack', shader: 'Shader', shaderpack: 'Shader pack', datapack: 'Data pack' };
 const hz = { group: 'vesper', sort: 'relevance', query: '', offset: 0, total: 0, hits: [], seq: 0, installed: [] };
@@ -900,8 +900,8 @@ function hzRenderControls() {
 // Installable here: a download, or a native mod already compiled into the game (switched on, not downloaded).
 const hzCan = (p) => p.support === 'ok' || p.support === 'built-in';
 function hzWhy(p) {
-  return { native: "Native mods are compiled into the game on iPhone; this one isn't in this version of Vesper (it patches the game, its license doesn't allow it, or it doesn't build for iPhone).", code: 'Has code the game no longer runs.',
-    version: 'No version for this game yet.', other: "Vesper can't install this kind yet." }[p.support] || '';
+  return { native: "Native mods are compiled into the game on iPhone; this one isn't in this version of Axero Rust (it patches the game, its license doesn't allow it, or it doesn't build for iPhone).", code: 'Has code the game no longer runs.',
+    version: 'No version for this game yet.', other: "Axero Rust can't install this kind yet." }[p.support] || '';
 }
 function hzButton(p, i, where) {
   if (!hzCan(p) && !p.installed) return `<button class="btn sm grow" disabled>${p.support === 'native' ? 'Not on iPhone' : 'Unavailable'}</button>`;
@@ -952,14 +952,14 @@ async function hzSearch(reset) {
     hz.total = r.total || 0;
     hz.offset += r.hits.length;
     const list = $('#hz-results');
-    FX.digits($('#hz-count'), hz.total ? `${num(hz.total)} ${hz.group === 'packs' ? 'packs' : hz.group === 'vesper' ? "of Vesper's mods" : 'mods'}` : '');
+    FX.digits($('#hz-count'), hz.total ? `${num(hz.total)} ${hz.group === 'packs' ? 'packs' : hz.group === 'vesper' ? "of Axero Rust's mods" : 'mods'}` : '');
     if (from === 0 && hz.group === 'vesper' && !hz.query) {
       list.dataset.intro = '1';
     } else delete list.dataset.intro;
     if (!hz.hits.length) {
       list.innerHTML = `<div class="empty">${ICON.empty}<b>Nothing found</b><span class="small">Try other words, or another group.</span></div>`;
     } else if (from === 0) {
-      list.innerHTML = (list.dataset.intro ? '<p class="muted small hz-intro">Vesper\'s own mods, made for playing on a touch screen. They\'re built into the app: turn any on, and it works from the next game start.</p>' : '')
+      list.innerHTML = (list.dataset.intro ? '<p class="muted small hz-intro">Axero Rust\'s own mods, made for playing on a touch screen. They\'re built into the app: turn any on, and it works from the next game start.</p>' : '')
         + hz.hits.map((p, i) => hzItemHTML(p, i, 'disc')).join('');
       FX.reveal(list);
     } else {
@@ -1019,7 +1019,7 @@ async function hzInfo(p) {
   openSheet(`<div class="head">${d.icon ? `<img src="${esc(d.icon)}" alt="">` : `<div class="ic">${ICON.pack}</div>`}<div><h2>${esc(d.name)}</h2><div class="muted small">${esc((d.authors || []).join(', '))}</div></div></div>
     <div class="tags">${facts.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>
     ${!hzCan(d) && !d.installed ? `<p class="muted small">${esc(hzWhy(d))}</p>` : ''}
-    ${d.support === 'built-in' ? '<p class="muted small">Built into this version of Vesper: turning it on takes effect the next time the game starts. It updates with the app.</p>' : ''}
+    ${d.support === 'built-in' ? '<p class="muted small">Built into this version of Axero Rust: turning it on takes effect the next time the game starts. It updates with the app.</p>' : ''}
     <div class="hz-desc">${esc(d.description || d.summary || '')}</div>
     ${d.changelog ? `<h3>What's new</h3><div class="hz-desc muted">${esc(d.changelog)}</div>` : ''}
     <div class="actions">${d.support === 'built-in' && !d.installed ? '<button class="btn primary wide" id="hz-sheet-get">Turn on</button>'
@@ -1206,7 +1206,7 @@ async function jmInstallPack(p, btn, version) {
     jm.packing = p.title;
     FX.haptic('medium');
     closeSheet();
-    toast(`Getting ${p.title}: Minecraft, its loader and its mods. You can follow it on the Java tab, or leave Vesper.`);
+    toast(`Getting ${p.title}: Minecraft, its loader and its mods. You can follow it on the Java tab, or leave Axero Rust.`);
     renderHorizon();
   } catch (e) {
     if (btn) FX.shake(btn);
@@ -1405,7 +1405,7 @@ async function receiveSheet() {
   let pick = null;
   let busy = false;
   openSheet(`<h2>Get from computer</h2>
-    <p class="muted small">On your computer, Vesper shows a code under <b>Settings › Phone › Send to phone</b>. Keep both on the same Wi-Fi.</p>
+    <p class="muted small">On your computer, Axero Rust shows a code under <b>Settings › Phone › Send to phone</b>. Keep both on the same Wi-Fi.</p>
     <div id="sh-list" class="list"><p class="small"><span class="fx-shimmer">Looking for computers on this Wi-Fi…</span></p></div>
     <input type="text" id="sh-addr" placeholder="Not listed? Type the address it shows" autocapitalize="off" autocorrect="off" inputmode="url">
     <input type="text" id="sh-code" placeholder="6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font:700 22px/1.2 ui-monospace,monospace;letter-spacing:.2em;text-align:center">
@@ -1432,7 +1432,7 @@ async function receiveSheet() {
     bar.firstElementChild.style.width = total > 0 ? `${Math.round((got / total) * 100)}%` : '0%';
     $('#sh-state').textContent = total > 0 ? `Receiving… ${mbs(got)} of ${mbs(total)}` : `Receiving… ${mbs(got)}`;
   });
-  sharing = { close: () => { unFound(); unProg(); invoke('share_stop_browse').catch(() => {}); if (busy) toast('Still receiving in the background. Keep Vesper open.', false, 'busy'); } };
+  sharing = { close: () => { unFound(); unProg(); invoke('share_stop_browse').catch(() => {}); if (busy) toast('Still receiving in the background. Keep Axero Rust open.', false, 'busy'); } };
   invoke('share_browse').catch(() => {});
   list.addEventListener('click', (e) => {
     const b = e.target.closest('[data-pc]');
@@ -1624,18 +1624,18 @@ FX.arrows(document);
 setupNativeBar();
 setEd(state.ed, true);
 refreshCount();
-invoke('app_info').then((i) => ($('#about').textContent = `Vesper ${i.version} · not affiliated with Mojang or Microsoft`)).catch(() => {});
+invoke('app_info').then((i) => ($('#about').textContent = `Axero Rust ${i.version} · not affiliated with Mojang or Microsoft`)).catch(() => {});
 
-// A newer Vesper on GitHub shows a bar at the top. Update downloads and installs it right here (Updater.java); it
+// A newer Axero Rust on GitHub shows a bar at the top. Update downloads and installs it right here (Updater.java); it
 // closes the app, and Android may ask first. Hiding the bar hides that version only; Settings keeps saying it.
 async function checkUpdate() {
   let u;
   try { u = await invoke('app_update'); } catch { return; }
   if (!u || !u.newer) return store.set('updateGoing', '');
   const about = $('#about');
-  if (about) about.textContent = `Vesper ${u.current} · Vesper ${u.latest} is out · not affiliated with Mojang or Microsoft`;
+  if (about) about.textContent = `Axero Rust ${u.current} · Axero Rust ${u.latest} is out · not affiliated with Mojang or Microsoft`;
   const bar = $('#update');
-  const going = store.get('updateGoing') === u.latest; // Android restarts Vesper when installs get allowed: carry on
+  const going = store.get('updateGoing') === u.latest; // Android restarts Axero Rust when installs get allowed: carry on
   if (!bar || (store.get('updateHidden') === u.latest && !going)) return;
   const mb = u.size ? size(u.size) : '';
   const show = (title, text, buttons, frac) => {
@@ -1643,14 +1643,14 @@ async function checkUpdate() {
       <div class="row">${buttons.map(([act, name, main]) => `<button class="btn ${main ? 'primary ' : ''}sm" data-u="${act}">${name}</button>`).join('')}</div>`;
     bar.hidden = false;
   };
-  const offer = () => show(`Vesper ${esc(u.latest)} is out`, `You have ${esc(u.current)}. ${mb ? mb + ', installed' : 'Installed'} right here. Your worlds, packs and settings stay.`, [['go', 'Update', 1], ['new', 'What’s new'], ['hide', 'Later']]);
-  const failed = (why) => show("Vesper didn't update", esc(why), [['go', 'Try again', 1], ['site', 'Download it instead'], ['hide', 'Later']]);
+  const offer = () => show(`Axero Rust ${esc(u.latest)} is out`, `You have ${esc(u.current)}. ${mb ? mb + ', installed' : 'Installed'} right here. Your worlds, packs and settings stay.`, [['go', 'Update', 1], ['new', 'What’s new'], ['hide', 'Later']]);
+  const failed = (why) => show("Axero Rust didn't update", esc(why), [['go', 'Try again', 1], ['site', 'Download it instead'], ['hide', 'Later']]);
   const start = async () => {
     store.set('updateGoing', u.latest);
     show(`Updating to ${esc(u.latest)}`, 'Starting the download.', [['stop', 'Cancel']], 0);
     try {
       const r = await invoke('update_start', { url: u.apk, size: u.size, sha256: u.sha256 });
-      if (r.state === 'permission') show('One switch to turn on', 'Turn on "Allow from this source" for Vesper, then come back. The update starts by itself.', [['go', 'Open settings', 1], ['hide', 'Later']]);
+      if (r.state === 'permission') show('One switch to turn on', 'Turn on "Allow from this source" for Axero Rust, then come back. The update starts by itself.', [['go', 'Open settings', 1], ['hide', 'Later']]);
     } catch (e) { store.set('updateGoing', ''); failed(String(e)); }
   };
   listen('update-progress', ({ payload: p }) => {
@@ -1660,10 +1660,10 @@ async function checkUpdate() {
       const f = p.total ? p.got / p.total : 0;
       $('.update-bar i', bar).style.width = `${(f * 100).toFixed(1)}%`;
       $('.update-bar', bar).setAttribute('aria-valuenow', Math.round(f * 100));
-      $('small', bar).textContent = `${size(p.got)} of ${size(p.total)}. Keep Vesper open.`;
+      $('small', bar).textContent = `${size(p.got)} of ${size(p.total)}. Keep Axero Rust open.`;
     } else if (p.stage === 'checking') show(`Updating to ${esc(u.latest)}`, 'Checking the download.', [], 1);
-    else if (p.stage === 'installing') show(`Installing ${esc(u.latest)}`, 'Vesper closes when it’s done. Open it again after that.', [], 1);
-    else if (p.stage === 'confirm') show(`Installing ${esc(u.latest)}`, 'Tap Update in Android’s question. Vesper closes when it’s done.', [['go', 'Ask again']]);
+    else if (p.stage === 'installing') show(`Installing ${esc(u.latest)}`, 'Axero Rust closes when it’s done. Open it again after that.', [], 1);
+    else if (p.stage === 'confirm') show(`Installing ${esc(u.latest)}`, 'Tap Update in Android’s question. Axero Rust closes when it’s done.', [['go', 'Ask again']]);
     else {
       store.set('updateGoing', '');
       if (p.stage === 'cancelled') offer(); else failed(p.error || 'Something went wrong.');
@@ -1690,7 +1690,7 @@ async function mockInvoke(cmd, args) {
   const icon = 'logo.svg';
   if (cmd === 'cf_search') {
     const hits = Array.from({ length: 8 }, (_, i) => ({
-      id: 100 + i + (args.index || 0), name: ['Prizma Visuals', 'Solar Shaders', 'Better Furniture Add-on', 'Newb X Legacy iOS', 'Skyblock Map', 'Faithful 32x'][i % 6], summary: 'A sample project used only when Vesper runs in a plain browser.',
+      id: 100 + i + (args.index || 0), name: ['Prizma Visuals', 'Solar Shaders', 'Better Furniture Add-on', 'Newb X Legacy iOS', 'Skyblock Map', 'Faithful 32x'][i % 6], summary: 'A sample project used only when Axero Rust runs in a plain browser.',
       author: 'someone', downloads: 123456 * (i + 1), icon, url: 'https://www.curseforge.com/minecraft-bedrock', classId: [6929, 6929, 4984, 6929, 6913, 6929][i % 6],
       categories: ['Vibrant Visuals'], updated: new Date(Date.now() - i * 864e6).toISOString(), allowed: i !== 4, latest: { id: 1, fileName: 'pack.mcpack', url: 'https://example.com/pack.mcpack', size: 4.2e6 },
     }));
@@ -1700,7 +1700,7 @@ async function mockInvoke(cmd, args) {
   if (cmd === 'hzmods_search' && args.group === 'vesper') {
     const own = [["vesper_auto_sprint", "Auto Sprint", "Sprints whenever you walk forward, so you don't have to push the stick to its edge. Stops while you sneak; hunger rules still apply."], ["vesper_battery_saver", "Battery Saver", "Holds the frame rate down in menus (30 FPS) and to 5 FPS in the background, so the phone stays cool and the battery lasts. Optionally caps play at 30 FPS too."], ["vesper_camera", "Camera", "Set how far the third-person camera sits behind you, and skip the front-facing view when you switch views."], ["vesper_coords", "Coordinates", "Shows where you are (X Y Z) and which way you face in the top left corner, without the debug screen a phone has no key for."], ["vesper_death_point", "Death Point", "When you respawn, tells you in chat where you died (X Y Z and the dimension), so you can find your things."], ["vesper_effect_timers", "Effect Timers", "Lists your potion effects with their level and the time left, so you know when a potion is about to run out."], ["vesper_hotbar_refill", "Hotbar Refill", "When the stack in your hand runs out (blocks placed, food eaten, a tool broken), refills that slot from your inventory with the same item. No inventory juggling on a small screen."], ["vesper_keep_inventory", "Keep Inventory", "Turns on the Keep Inventory game rule in every world you open: dying keeps your items and experience. Touch controls make the odd fall more likely."], ["vesper_low_health", "Low Health Warning", "Glows the screen's edges red, pulsing, when you're down to three hearts: hard to miss on a small screen, where the hearts are tiny."], ["vesper_magnet", "Item Magnet", "Pulls dropped items and experience within a few blocks to you, so you don't have to walk over every one. Leaves what you throw yourself."], ["vesper_minimap", "Minimap", "A small map of the land around you in a corner of the screen, drawn by Horizon's own minimap. Pick its size, range, shape and corner."], ["vesper_perf_hud", "Performance", "Shows your frame rate in the top left corner, in green, yellow or red, and the slowest frame of the last second, so you can tell which settings help."], ["vesper_step_up", "Step Up", "Walks you up one-block steps without jumping, as on stairs: smoother than auto-jump on a touch stick."], ["vesper_tap_harvest", "Tap to Harvest", "Tap a fully grown crop to harvest it and plant it again. No breaking, no replanting by hand. Sneak to use an item on it instead."], ["vesper_zoom", "Zoom", "Pinch the game with two fingers to zoom in, like a spyglass you always carry. On a keyboard, hold C, and scroll to zoom further."]];
     const hits = own.filter(([, n, s]) => !args.query || (n + ' ' + s).toLowerCase().includes(args.query.toLowerCase()))
-      .map(([id, name, summary], i) => ({ id, kind: 'native-mod', name, summary, authors: ['Vesper'], icon: '', version: '1.0.0', support: 'built-in', vesper: true,
+      .map(([id, name, summary], i) => ({ id, kind: 'native-mod', name, summary, authors: ['Axero Rust'], icon: '', version: '1.0.0', support: 'built-in', vesper: true,
         installed: i < 2, update: false, ...(i < 2 ? { on: i === 0 } : {}) }));
     return { hits, total: hits.length, categories: [] };
   }
@@ -1708,7 +1708,7 @@ async function mockInvoke(cmd, args) {
     const kinds = args.group === 'packs' ? ['shader', 'resourcepack'] : args.group === 'native' ? ['native-mod'] : ['mod'];
     const hits = Array.from({ length: 6 }, (_, i) => ({
       id: 'sample' + i, kind: kinds[i % kinds.length], name: ['Copper Golems+', 'Better Lanterns', 'Alvorada', 'Cozy Biomes', 'Quick Stack', 'Night Skies'][i],
-      summary: 'A sample project shown only when Vesper runs in a plain browser.', authors: ['someone'], icon: '', downloads: 1200 * (i + 1),
+      summary: 'A sample project shown only when Axero Rust runs in a plain browser.', authors: ['someone'], icon: '', downloads: 1200 * (i + 1),
       updated: '2026-12-01', version: '1.' + i + '.0', size: 120000 * (i + 1), support: kinds[0] === 'native-mod' ? (i % 2 ? 'built-in' : 'native') : 'ok',
       installed: i === 1, update: false, ...(i === 1 ? { on: true } : {}),
     }));
@@ -1735,6 +1735,6 @@ async function mockInvoke(cmd, args) {
   if (cmd === 'download' || cmd === 'import_file') return (await mockInvoke('library'))[0];
   if (cmd === 'native_bar') return { native: false };
   if (cmd === 'app_info') return { version: '0.1.0 (browser preview)' };
-  if (cmd === 'app_update') return { current: '1.0.0', latest: '1.0.1', newer: true, apk: 'https://github.com/Vesper-CO/vesper/releases/download/v1.0.6/Vesper-1.0.1.apk', size: 269728525, sha256: '', metered: false, page: 'https://github.com/Vesper-CO/vesper/releases' };
+  if (cmd === 'app_update') return { current: '1.0.0', latest: '1.0.1', newer: true, apk: 'https://github.com/Vesper-CO/vesper/releases/download/v1.0.6/Axero Rust-1.0.1.apk', size: 269728525, sha256: '', metered: false, page: 'https://github.com/Vesper-CO/vesper/releases' };
   return {};
 }

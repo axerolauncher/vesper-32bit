@@ -483,6 +483,9 @@ final class Launcher {
     }
 
     private JSONObject update() throws Exception {
+        // Axero Rust (32-bit fork): upstream's updater would fetch Vesper's 64-bit APK, which
+        // cannot install on the phones this build is for. Updates come from the fork's releases.
+        if (true) return new JSONObject().put("newer", false).put("current", BuildConfig.VERSION_NAME);
         HttpURLConnection c = (HttpURLConnection) new URL(RELEASES).openConnection();
         c.setConnectTimeout(10000);
         c.setReadTimeout(15000);

@@ -1,4 +1,12 @@
-# Vesper for Android
+# Axero Rust (32-bit fork of Vesper for Android)
+
+Axero Rust is a fork of [Vesper for Android](https://github.com/Vesper-CO/vesper) (GPL-3.0, see
+`LICENSE` and `NOTICE.md`) that adds **32-bit support (armeabi-v7a)** for low-end phones such as the
+Redmi A2+. It is not Vesper and is not made by Vesper-CO; the Vesper name and logo are theirs, so
+this build is renamed and uses its own icon. Microsoft sign-in and the Minecraft ownership check
+are unchanged, and no Mojang files are bundled. Upstream text follows.
+
+---
 
 Minecraft on Android phones and tablets, from the [Vesper](https://github.com/Vesper-CO/vesper) launcher.
 
@@ -24,8 +32,7 @@ Minecraft on Android phones and tablets, from the [Vesper](https://github.com/Ve
 
 1. Download the `vesper-android-apk` artifact from the latest successful run of **Vesper Android APK** in the
    Actions tab (or `Vesper-<version>.apk` from a release) and unzip it to get the `.apk`.
-2. Open it on the phone and allow installing from that app when Android asks. It needs a 64-bit phone
-   (arm64-v8a) with Android 8.0 or later.
+2. Open it on the phone and allow installing from that app when Android asks. Axero Rust builds need a 32-bit phone (armeabi-v7a) with Android 8.0 or later; upstream Vesper needs arm64-v8a.
 
 Builds signed with the repository's key (the `ANDROID_KEYSTORE_B64` secret) install over each other. A build
 without it has a key of its own: uninstall Vesper first (copy your worlds out of the folder below before).
