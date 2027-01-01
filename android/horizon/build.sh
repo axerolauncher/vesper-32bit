@@ -21,8 +21,8 @@ OUT="$ANDROID/build/horizon"
 PROFILE="${HORIZON_PROFILE:-fast}"
 ABI="${VESPER_ABI:-arm64-v8a}"; export VESPER_ABI="$ABI"
 case "$ABI" in
-  arm64-v8a) TARGET=aarch64-linux-android; CLANG_PREFIX=aarch64-linux-android; ENV_SUFFIX=aarch64_linux_android; CARGO_SUFFIX=AARCH64_LINUX_ANDROID ;;
-  armeabi-v7a) TARGET=armv7-linux-androideabi; CLANG_PREFIX=armv7a-linux-androideabi; ENV_SUFFIX=armv7_linux_androideabi; CARGO_SUFFIX=ARMV7_LINUX_ANDROIDEABI ;;
+  arm64-v8a) TARGET=aarch64-linux-android; LIBCXX_DIR=aarch64-linux-android; CLANG_PREFIX=aarch64-linux-android; ENV_SUFFIX=aarch64_linux_android; CARGO_SUFFIX=AARCH64_LINUX_ANDROID ;;
+  armeabi-v7a) TARGET=armv7-linux-androideabi; LIBCXX_DIR=arm-linux-androideabi; CLANG_PREFIX=armv7a-linux-androideabi; ENV_SUFFIX=armv7_linux_androideabi; CARGO_SUFFIX=ARMV7_LINUX_ANDROIDEABI ;;
   *) echo "VESPER_ABI must be arm64-v8a or armeabi-v7a"; exit 1 ;;
 esac
 API="${ANDROID_API:-26}"
@@ -98,6 +98,6 @@ PREP_FLAGS="CARGO_TARGET_${CARGO_SUFFIX}_RUSTFLAGS"
 env CARGO_TARGET_DIR="$SRC/target/prepare-tool" "$PREP_FLAGS=$PAGE" \
   cargo build -p horizon-prepare --bin horizon-prepare --release --target "$TARGET" 2>&1 | tee "$OUT/cargo-prepare.log"
 "$TC/llvm-strip" --strip-unneeded -o "$OUT/horizon-prepare" "$SRC/target/prepare-tool/$TARGET/release/horizon-prepare"
-"$TC/llvm-strip" --strip-unneeded -o "$OUT/libc++_shared.so" "$NDK/toolchains/llvm/prebuilt/$HOST/sysroot/usr/lib/$TARGET/libc++_shared.so"
+"$TC/llvm-strip" --strip-unneeded -o "$OUT/libc++_shared.so" "$NDK/toolchains/llvm/prebuilt/$HOST/sysroot/usr/lib/$LIBCXX_DIR/libc++_shared.so"
 rm -rf "$ANDROID/build/prepare-assets"
 python3 "$HERE/pack_tools.py" "$SRC" "$ABI" "$OUT/horizon-prepare" "$OUT/libc++_shared.so" "$ANDROID/build/prepare-assets"
