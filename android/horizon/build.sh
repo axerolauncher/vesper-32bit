@@ -19,7 +19,7 @@ HORIZON_SHA="${HORIZON_SHA:-$PINNED}"
 SRC="${HORIZON_DIR:-$ANDROID/build/horizon-src}"
 OUT="$ANDROID/build/horizon"
 PROFILE="${HORIZON_PROFILE:-fast}"
-ABI="${VESPER_ABI:-arm64-v8a}"
+ABI="${VESPER_ABI:-arm64-v8a}"; export VESPER_ABI="$ABI"
 case "$ABI" in
   arm64-v8a) TARGET=aarch64-linux-android; CLANG_PREFIX=aarch64-linux-android; ENV_SUFFIX=aarch64_linux_android; CARGO_SUFFIX=AARCH64_LINUX_ANDROID ;;
   armeabi-v7a) TARGET=armv7-linux-androideabi; CLANG_PREFIX=armv7a-linux-androideabi; ENV_SUFFIX=armv7_linux_androideabi; CARGO_SUFFIX=ARMV7_LINUX_ANDROIDEABI ;;

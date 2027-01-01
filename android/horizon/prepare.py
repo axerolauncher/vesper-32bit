@@ -610,3 +610,18 @@ for name in ('vesper-horizon-android', 'vesper-android-glue', 'vesper-voice'):
         # The hotbar's place, the same file as the iPhone's.
         shutil.copyfile(os.path.join(HERE, '..', '..', 'ios', 'horizon', 'vesper-target', 'place.rs'), dst + '/place.rs')
     print('copied:', dst)
+
+
+# ---------- 5. Axero Rust: 32-bit (armeabi-v7a) portability ----------
+# Horizon assumes a 64-bit usize in places. These edits are behaviour-identical on 64-bit
+# (same hash, same slot) and let the same source compile for armv7.
+edit('crates/horizon-threads/src/work.rs', lambda s: rep(s,
+    '    let slot = (key >> 3).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> (usize::BITS - 10);',
+    '    let slot = (((key as u64) >> 3).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> (64 - 10)) as usize;'))
+
+# Wasm mods on 32-bit ARM run on Wasmtime's Pulley interpreter: Cranelift has no armv7
+# backend, so its features come off for armeabi-v7a (build.sh exports VESPER_ABI).
+if os.environ.get('VESPER_ABI') == 'armeabi-v7a':
+    edit('crates/horizon-mod-wasm/Cargo.toml', lambda s: rep(s,
+        'features = ["anyhow", "cranelift", "runtime", "std", "parallel-compilation", "pulley", "threads"]',
+        'features = ["anyhow", "runtime", "std", "pulley", "threads"]'))
