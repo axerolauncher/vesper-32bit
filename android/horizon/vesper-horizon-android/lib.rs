@@ -150,9 +150,10 @@ fn run_on_game_stack() -> i32 {
     // Horizon's stack check (horizon-guest-stack, prepare.py) measures this thread by these bounds.
     horizon_guest_stack::VESPER_STACK[0].store(base as usize + page, Ordering::Release);
     horizon_guest_stack::VESPER_STACK[1].store(top, Ordering::Release);
-    // SAFETY: switches sp to the top of the mapping (16-byte aligned, AAPCS64), calls run_game
-    // there with x0 = null, and puts sp back from x20, which the callee preserves. The mapping
+    // SAFETY: switches sp to the top of the mapping (16-byte aligned), calls run_game there
+    // with a null first argument, and puts sp back from a callee-saved register. The mapping
     // is never unmapped: the game may keep pointers into its stack until the process ends.
+    #[cfg(target_arch = "aarch64")]
     unsafe {
         std::arch::asm!(
             "mov x20, sp",
@@ -163,6 +164,21 @@ fn run_on_game_stack() -> i32 {
             f = in(reg) run_game as extern "C" fn(*mut c_void),
             in("x0") std::ptr::null_mut::<c_void>(),
             out("x20") _,
+            clobber_abi("C"),
+        );
+    }
+    // Axero Rust (32-bit): the same switch in AAPCS32; r4 is callee-saved, r0 is the argument.
+    #[cfg(target_arch = "arm")]
+    unsafe {
+        std::arch::asm!(
+            "mov r4, sp",
+            "mov sp, {top}",
+            "blx {f}",
+            "mov sp, r4",
+            top = in(reg) top,
+            f = in(reg) run_game as extern "C" fn(*mut c_void),
+            in("r0") std::ptr::null_mut::<c_void>(),
+            out("r4") _,
             clobber_abi("C"),
         );
     }
