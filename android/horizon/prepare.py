@@ -619,9 +619,6 @@ edit('crates/horizon-threads/src/work.rs', lambda s: rep(s,
     '    let slot = (key >> 3).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> (usize::BITS - 10);',
     '    let slot = (((key as u64) >> 3).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> (64 - 10)) as usize;'))
 
-# Wasm mods on 32-bit ARM run on Wasmtime's Pulley interpreter: Cranelift has no armv7
-# backend, so its features come off for armeabi-v7a (build.sh exports VESPER_ABI).
-if os.environ.get('VESPER_ABI') == 'armeabi-v7a':
-    edit('crates/horizon-mod-wasm/Cargo.toml', lambda s: rep(s,
-        'features = ["anyhow", "cranelift", "runtime", "std", "parallel-compilation", "pulley", "threads"]',
-        'features = ["anyhow", "runtime", "std", "pulley", "threads"]'))
+# Wasm mods on 32-bit ARM: Cranelift has no armv7 native backend, so Wasmtime falls back to
+# its Pulley interpreter there (pulley32). The cranelift feature stays: Pulley bytecode is
+# produced by Cranelift, and dropping it would leave only precompiled modules.
